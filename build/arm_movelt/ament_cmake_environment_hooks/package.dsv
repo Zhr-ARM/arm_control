@@ -1,0 +1,4 @@
+source;share/arm_movelt/local_setup.bash
+source;share/arm_movelt/local_setup.dsv
+source;share/arm_movelt/local_setup.sh
+source;share/arm_movelt/local_setup.zsh

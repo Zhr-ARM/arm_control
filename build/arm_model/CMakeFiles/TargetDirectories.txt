@@ -1,0 +1,9 @@
+/home/zhr/arm_control/build/arm_model/CMakeFiles/uninstall.dir
+/home/zhr/arm_control/build/arm_model/CMakeFiles/arm_model_uninstall.dir
+/home/zhr/arm_control/build/arm_model/CMakeFiles/test.dir
+/home/zhr/arm_control/build/arm_model/CMakeFiles/edit_cache.dir
+/home/zhr/arm_control/build/arm_model/CMakeFiles/rebuild_cache.dir
+/home/zhr/arm_control/build/arm_model/CMakeFiles/list_install_components.dir
+/home/zhr/arm_control/build/arm_model/CMakeFiles/install.dir
+/home/zhr/arm_control/build/arm_model/CMakeFiles/install/local.dir
+/home/zhr/arm_control/build/arm_model/CMakeFiles/install/strip.dir

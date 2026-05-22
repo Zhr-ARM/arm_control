@@ -1,0 +1,4 @@
+Invoking command in '/home/zhr/arm_control/build/arm_model': CMAKE_PREFIX_PATH=/opt/ros/humble /opt/st/stm32cubeclt_1.17.0/CMake/bin/cmake --build /home/zhr/arm_control/build/arm_model -- -j8 -l8
+Invoked command in '/home/zhr/arm_control/build/arm_model' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /opt/st/stm32cubeclt_1.17.0/CMake/bin/cmake --build /home/zhr/arm_control/build/arm_model -- -j8 -l8
+Invoking command in '/home/zhr/arm_control/build/arm_model': CMAKE_PREFIX_PATH=/opt/ros/humble /opt/st/stm32cubeclt_1.17.0/CMake/bin/cmake --install /home/zhr/arm_control/build/arm_model
+Invoked command in '/home/zhr/arm_control/build/arm_model' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /opt/st/stm32cubeclt_1.17.0/CMake/bin/cmake --install /home/zhr/arm_control/build/arm_model
