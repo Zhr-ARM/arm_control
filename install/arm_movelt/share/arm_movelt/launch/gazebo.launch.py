@@ -5,6 +5,7 @@ from launch_ros.actions import Node
 from launch.substitutions import Command, LaunchConfiguration, TextSubstitution
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from ament_index_python.packages import get_package_share_directory
+from moveit_configs_utils import MoveItConfigsBuilder
 import os
 
 def generate_launch_description():
@@ -22,6 +23,8 @@ def generate_launch_description():
         'GAZEBO_MODEL_DATABASE_URI': '',
         'GAZEBO_MODEL_PATH': os.pathsep.join(gazebo_model_paths),
     }
+
+    moveit_config = MoveItConfigsBuilder("robot_arm", package_name="arm_movelt").to_moveit_configs()
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -76,5 +79,24 @@ def generate_launch_description():
             PythonLaunchDescriptionSource(
                 os.path.join(pkg_arm_movelt, 'launch', 'moveit_rviz.launch.py')
             ),
+        ),
+        Node(
+            package='arm_control',
+            executable='target_to_moveit',
+            name='target_to_moveit',
+            parameters=[
+                {'use_sim_time': True}
+            ],
+            output='screen'
+        ),
+        Node(
+            package='arm_control',
+            executable='moveit_plan_service',
+            name='moveit_plan_service',
+            parameters=[
+            moveit_config.to_dict(),
+                {'use_sim_time': True}
+            ],
+            output='screen'
         ),
     ])
