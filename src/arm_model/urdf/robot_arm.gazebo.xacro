@@ -1,12 +1,16 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robot_arm">
 
-    <xacro:arg name="initial_positions_file" default="$(find arm_model)/config/gazebo_initial_positions.yaml" />
-    <xacro:property name="initial_positions_file_path" value="$(arg initial_positions_file)" />
-    <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file_path)['initial_positions']}"/>
-
     <!-- ===== 导入纯 URDF ===== -->
     <xacro:include filename="robot_arm.urdf" />
+
+    <!-- ===== 固定基座到 Gazebo 世界坐标系 ===== -->
+    <link name="world"/>
+    <joint name="world_to_base_link" type="fixed">
+        <parent link="world"/>
+        <child link="base_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
 
     <!-- ===== ros2_control 硬件接口 ===== -->
     <ros2_control name="GazeboSystem" type="system">
@@ -15,30 +19,22 @@
         </hardware>
         <joint name="base_yaw_joint">
             <command_interface name="position"/>
-            <state_interface name="position">
-                <param name="initial_value">${initial_positions['base_yaw_joint']}</param>
-            </state_interface>
+            <state_interface name="position"/>
             <state_interface name="velocity"/>
         </joint>
         <joint name="shoulder_pitch_joint">
             <command_interface name="position"/>
-            <state_interface name="position">
-                <param name="initial_value">${initial_positions['shoulder_pitch_joint']}</param>
-            </state_interface>
+            <state_interface name="position"/>
             <state_interface name="velocity"/>
         </joint>
         <joint name="elbow_pitch_joint">
             <command_interface name="position"/>
-            <state_interface name="position">
-                <param name="initial_value">${initial_positions['elbow_pitch_joint']}</param>
-            </state_interface>
+            <state_interface name="position"/>
             <state_interface name="velocity"/>
         </joint>
         <joint name="wrist_pitch_joint">
             <command_interface name="position"/>
-            <state_interface name="position">
-                <param name="initial_value">${initial_positions['wrist_pitch_joint']}</param>
-            </state_interface>
+            <state_interface name="position"/>
             <state_interface name="velocity"/>
         </joint>
     </ros2_control>

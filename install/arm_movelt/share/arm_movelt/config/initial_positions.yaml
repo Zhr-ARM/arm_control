@@ -1,7 +1,7 @@
 # Default initial positions for robot_arm's ros2_control fake system
 
 initial_positions:
-  base_yaw_joint: 0.0
-  shoulder_pitch_joint: 0.8
-  elbow_pitch_joint: 1.3
-  wrist_pitch_joint: -0.7
+  base_yaw_joint: 0
+  shoulder_pitch_joint: 0
+  elbow_pitch_joint: 0
+  wrist_pitch_joint: 0

@@ -8,7 +8,6 @@
 /home/zhr/arm_control/install/arm_model/share/arm_model/urdf/robot_arm.csv
 /home/zhr/arm_control/install/arm_model/share/arm_model/urdf/robot_arm.gazebo.xacro
 /home/zhr/arm_control/install/arm_model/share/arm_model/config/ros2_gazebo_control.yaml
-/home/zhr/arm_control/install/arm_model/share/arm_model/config/gazebo_initial_positions.yaml
 /home/zhr/arm_control/install/arm_model/share/ament_index/resource_index/package_run_dependencies/arm_model
 /home/zhr/arm_control/install/arm_model/share/ament_index/resource_index/parent_prefix_path/arm_model
 /home/zhr/arm_control/install/arm_model/share/arm_model/environment/ament_prefix_path.sh

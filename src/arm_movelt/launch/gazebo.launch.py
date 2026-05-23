@@ -1,10 +1,9 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, RegisterEventHandler, TimerAction
-from launch.event_handlers import OnProcessExit
+from launch.actions import DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription
+from launch.conditions import IfCondition
 from launch_ros.actions import Node
-from launch.substitutions import Command
+from launch.substitutions import Command, LaunchConfiguration, TextSubstitution
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
 from ament_index_python.packages import get_package_share_directory
 import os
 
@@ -16,46 +15,33 @@ def generate_launch_description():
     robot_description = Command(['xacro ', xacro_file])
 
     controllers_file = os.path.join(pkg_arm_model, 'config', 'ros2_gazebo_control.yaml')
-
-    joint_state_broadcaster_spawner = Node(
-        package='controller_manager',
-        executable='spawner',
-        arguments=['joint_state_broadcaster','--controller-manager','/controller_manager','--ros-args','--params-file', controllers_file],
-        output='screen'
-    )
-
-    arm_controller_spawner = Node(
-        package='controller_manager',
-        executable='spawner',
-        arguments=['arm_controller','--controller-manager','/controller_manager','--ros-args','--params-file', controllers_file],
-        output='screen'
-    )
-
-    move_group_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(pkg_arm_movelt, 'launch', 'move_group.launch.py')
-        ),
-        launch_arguments={'use_sim_time': 'true'}.items()
-    )
-
-    moveit_rviz_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(pkg_arm_movelt, 'launch', 'moveit_rviz.launch.py')
-        ),
-        launch_arguments={'use_sim_time': 'true'}.items()
-    )
+    gazebo_model_paths = [os.path.dirname(pkg_arm_model)]
+    if os.environ.get('GAZEBO_MODEL_PATH'):
+        gazebo_model_paths.append(os.environ['GAZEBO_MODEL_PATH'])
+    gazebo_client_env = {
+        'GAZEBO_MODEL_DATABASE_URI': '',
+        'GAZEBO_MODEL_PATH': os.pathsep.join(gazebo_model_paths),
+    }
 
     return LaunchDescription([
         DeclareLaunchArgument(
             'gui',
             default_value='true',
-            description='Set to "false" to run headless.'
+            description='Set to "false" to run Gazebo without the GUI.'
         ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
-                os.path.join(get_package_share_directory('gazebo_ros'), 'launch', 'gazebo.launch.py')
+                os.path.join(get_package_share_directory('gazebo_ros'), 'launch', 'gzserver.launch.py')
             ),
-            launch_arguments={'paused':'false','use_sim_time':'true','gui': LaunchConfiguration('gui')}.items()
+            launch_arguments={
+                'pause': 'false',
+            }.items()
+        ),
+        ExecuteProcess(
+            cmd=['gzclient'],
+            output='screen',
+            additional_env=gazebo_client_env, # type: ignore
+            condition=IfCondition(LaunchConfiguration('gui')),
         ),
         Node(
             package='robot_state_publisher',
@@ -69,15 +55,26 @@ def generate_launch_description():
             arguments=['-entity', 'robot_arm', '-topic', 'robot_description'],
             output='screen'
         ),
-        joint_state_broadcaster_spawner,
-        arm_controller_spawner,
-        RegisterEventHandler(
-            OnProcessExit(
-                target_action=arm_controller_spawner,
-                on_exit=[
-                    TimerAction(period=2.0, actions=[move_group_launch]),
-                    TimerAction(period=5.0, actions=[moveit_rviz_launch]),
-                ],
-            )
+        Node(
+            package='controller_manager',
+            executable='spawner',
+            arguments=['joint_state_broadcaster','--controller-manager','/controller_manager','--ros-args','--params-file', controllers_file],
+            output='screen'
+        ),
+        Node(
+            package='controller_manager',
+            executable='spawner',
+            arguments=['arm_controller','--controller-manager','/controller_manager','--ros-args','--params-file', controllers_file],
+            output='screen'
+        ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                os.path.join(pkg_arm_movelt, 'launch', 'move_group.launch.py')
+            ),
+        ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                os.path.join(pkg_arm_movelt, 'launch', 'moveit_rviz.launch.py')
+            ),
         ),
     ])

@@ -5,6 +5,14 @@
     <!-- Import robot_arm urdf file -->
     <xacro:include filename="$(find arm_model)/urdf/robot_arm.urdf" />
 
+    <!-- Keep MoveIt and Gazebo on the same fixed world frame. -->
+    <link name="world"/>
+    <joint name="world_to_base_link" type="fixed">
+        <parent link="world"/>
+        <child link="base_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
     <!-- Import control_xacro -->
     <xacro:include filename="robot_arm.ros2_control.xacro" />
 
