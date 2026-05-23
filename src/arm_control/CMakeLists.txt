@@ -9,6 +9,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
@@ -37,6 +38,7 @@ ament_target_dependencies(
   moveit_plan_service
   rclcpp
   std_msgs
+  sensor_msgs
   geometry_msgs
   tf2
   moveit_ros_planning_interface
