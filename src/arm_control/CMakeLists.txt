@@ -15,6 +15,7 @@ find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(trajectory_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 
 find_package(moveit_ros_planning_interface REQUIRED)
@@ -88,16 +89,43 @@ ament_target_dependencies(
   moveit_msgs
 )
 
+add_executable(dm_j4340_scan_node src/dm_j4340_scan_node.cpp)
+
+target_include_directories(dm_j4340_scan_node PUBLIC
+  $<BUILD_INTERFACE:${ARM_CONTROL_INCLUDE_DIR}>
+  $<INSTALL_INTERFACE:include>
+)
+
+ament_target_dependencies(
+  dm_j4340_scan_node
+  rclcpp
+  std_msgs
+)
+
+add_executable(box_motion_node src/box_motion_node.cpp)
+
+ament_target_dependencies(
+  box_motion_node
+  rclcpp
+  std_msgs
+  trajectory_msgs
+)
+
 rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} "rosidl_typesupport_cpp")
 
 target_link_libraries(target_to_moveit "${cpp_typesupport_target}")
 target_link_libraries(moveit_plan_service "${cpp_typesupport_target}")
+target_link_libraries(box_motion_node "${cpp_typesupport_target}")
 
 # ---------------------------------------------------------------------------
 # Install
 # ---------------------------------------------------------------------------
 install(DIRECTORY include/
   DESTINATION include
+)
+
+install(DIRECTORY config/
+  DESTINATION share/${PROJECT_NAME}/config
 )
 
 install(TARGETS arm_system_hardware
@@ -110,6 +138,8 @@ install(TARGETS arm_system_hardware
 install(TARGETS
   target_to_moveit
   moveit_plan_service
+  dm_j4340_scan_node
+  box_motion_node
   DESTINATION lib/${PROJECT_NAME}
 )
 

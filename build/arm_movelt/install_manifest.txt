@@ -15,6 +15,7 @@
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/package.xml
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/move_group.launch.py
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/demo.launch.py
+/home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/real_robot.launch.py
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/warehouse_db.launch.py
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/spawn_controllers.launch.py
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/gazebo.launch.py
@@ -23,6 +24,7 @@
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/__pycache__/move_group.launch.cpython-310.pyc
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/__pycache__/gazebo.launch.cpython-310.pyc
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/__pycache__/moveit_rviz.launch.cpython-310.pyc
+/home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/__pycache__/real_robot.launch.cpython-310.pyc
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/moveit_rviz.launch.py
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/launch/static_virtual_joint_tfs.launch.py
 /home/zhr/arm_control/install/arm_movelt/share/arm_movelt/config/robot_arm.urdf.xacro

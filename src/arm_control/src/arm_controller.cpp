@@ -51,6 +51,9 @@ class ArmController : public rclcpp::Node
             request->y = target_y;
             request->z = target_z;
             request->execute = true;
+            request->position_tolerance = 0.0;
+            request->use_target_orientation = false;
+            request->use_level_constraint = false;
         
             auto response_callback =
                 [this](rclcpp::Client<PlanMove>::SharedFuture future)
