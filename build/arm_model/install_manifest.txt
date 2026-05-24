@@ -6,6 +6,7 @@
 /home/zhr/arm_control/install/arm_model/share/arm_model/model/upper_arm_link.STL
 /home/zhr/arm_control/install/arm_model/share/arm_model/urdf/robot_arm.urdf
 /home/zhr/arm_control/install/arm_model/share/arm_model/urdf/robot_arm.csv
+/home/zhr/arm_control/install/arm_model/share/arm_model/urdf/robot_arm.real.xacro
 /home/zhr/arm_control/install/arm_model/share/arm_model/urdf/robot_arm.gazebo.xacro
 /home/zhr/arm_control/install/arm_model/share/arm_model/config/ros2_gazebo_control.yaml
 /home/zhr/arm_control/install/arm_model/share/ament_index/resource_index/package_run_dependencies/arm_model
