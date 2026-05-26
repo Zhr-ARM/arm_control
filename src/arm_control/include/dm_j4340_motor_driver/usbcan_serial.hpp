@@ -51,8 +51,8 @@ public:
    * @throws std::runtime_error 串口无法打开或配置失败时抛出。
    */
   void open(const std::string &port, int baudrate) {
-    close();
-
+    close();//开启串口前确保之前的串口已经关闭
+                                      //不成为控制终端//非阻塞模式
     fd_ = ::open(port.c_str(), O_RDWR | O_NOCTTY | O_NONBLOCK);
     if (fd_ < 0) {
       throw std::runtime_error("Failed to open serial port: " + port);
@@ -65,17 +65,17 @@ public:
                                port);
     }
 
-    cfmakeraw(&options);
-    options.c_cflag |= static_cast<tcflag_t>(CLOCAL | CREAD);
+    cfmakeraw(&options);// 原始模式：无行缓冲、无回显、无信号处理
+    options.c_cflag |= static_cast<tcflag_t>(CLOCAL | CREAD);// 忽略调制解调器控制线，启用接收
     options.c_cflag &= static_cast<tcflag_t>(~CSIZE);
-    options.c_cflag |= CS8;
-    options.c_cflag &= static_cast<tcflag_t>(~PARENB);
-    options.c_cflag &= static_cast<tcflag_t>(~CSTOPB);
+    options.c_cflag |= CS8;     //8位数据位
+    options.c_cflag &= static_cast<tcflag_t>(~PARENB);  //无校验位
+    options.c_cflag &= static_cast<tcflag_t>(~CSTOPB);  //1位停止位
 #ifdef CRTSCTS
-    options.c_cflag &= static_cast<tcflag_t>(~CRTSCTS);
-#endif
-    options.c_cc[VTIME] = 0;
-    options.c_cc[VMIN] = 0;
+    options.c_cflag &= static_cast<tcflag_t>(~CRTSCTS); //无硬件流控制
+#endif  
+    options.c_cc[VTIME] = 0;    //无字节间超时
+    options.c_cc[VMIN] = 0;     //不等待最少字节数，有就返回
 
     const speed_t speed = baudrate_to_speed(baudrate);
     if (cfsetispeed(&options, speed) != 0 ||

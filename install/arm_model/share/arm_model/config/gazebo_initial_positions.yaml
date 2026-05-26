@@ -1,5 +1,0 @@
-initial_positions:
-  base_yaw_joint: 0.0
-  shoulder_pitch_joint: 0.8
-  elbow_pitch_joint: 1.3
-  wrist_pitch_joint: -0.7

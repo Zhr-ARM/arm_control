@@ -12,10 +12,12 @@ def generate_launch_description():
     pkg_arm_control = get_package_share_directory("arm_control")
     pkg_arm_model = get_package_share_directory("arm_model")
     pkg_arm_movelt = get_package_share_directory("arm_movelt")
+    pkg_suction = get_package_share_directory("suction_controller")
 
     xacro_file = os.path.join(pkg_arm_model, "urdf", "robot_arm.real.xacro")
     controllers_file = os.path.join(pkg_arm_movelt, "config", "ros2_controllers.yaml")
     box_motion_file = os.path.join(pkg_arm_control, "config", "box_motion.yaml")
+    suction_config_file = os.path.join(pkg_suction, "config", "suction_controller.yaml")
 
     serial_port = LaunchConfiguration("serial_port")
     serial_baudrate = LaunchConfiguration("serial_baudrate")
@@ -23,6 +25,8 @@ def generate_launch_description():
     retry_count = LaunchConfiguration("retry_count")
     use_moveit = LaunchConfiguration("use_moveit")
     use_rviz = LaunchConfiguration("use_rviz")
+    suction_relay1_port = LaunchConfiguration("suction_relay1_port")
+    suction_relay2_port = LaunchConfiguration("suction_relay2_port")
 
     xacro_mappings = {
         "serial_port": serial_port,
@@ -90,6 +94,16 @@ def generate_launch_description():
                 default_value="true",
                 description="是否启动 MoveIt RViz。",
             ),
+            DeclareLaunchArgument(
+                "suction_relay1_port",
+                default_value="/dev/ttyUSB0",
+                description="吸盘继电器（继电器1）串口设备路径。",
+            ),
+            DeclareLaunchArgument(
+                "suction_relay2_port",
+                default_value="/dev/ttyUSB1",
+                description="气阀继电器（继电器2）串口设备路径。",
+            ),
             Node(
                 package="robot_state_publisher",
                 executable="robot_state_publisher",
@@ -156,6 +170,19 @@ def generate_launch_description():
                 parameters=[box_motion_file],
                 output="screen",
                 condition=IfCondition(use_moveit),
+            ),
+            Node(
+                package="suction_controller",
+                executable="suction_controller_node",
+                name="suction_controller_node",
+                output="screen",
+                parameters=[
+                    suction_config_file,
+                    {
+                        "relay1_port": suction_relay1_port,
+                        "relay2_port": suction_relay2_port,
+                    },
+                ],
             ),
             Node(
                 package="rviz2",
